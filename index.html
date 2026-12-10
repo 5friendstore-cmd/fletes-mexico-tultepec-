@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fletes México | Sede Tultepec - Contacto</title>
+  <meta name="description" content="Tarjeta de contacto oficial de Fletes México - Terminal Tultepec, Estado de México." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #003B70;
+      --navy-dark: #00264A;
+      --gold: #FDB913;
+      --gold-hover: #e5a50a;
+      --bg: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --surface-soft: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #E8EEF5 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 16px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      margin: auto 0;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(0, 59, 112, 0.10), 0 4px 12px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      border: 1px solid rgba(0, 59, 112, 0.08);
+    }
+
+    /* Franja superior corporativa */
+    .top-accent {
+      height: 8px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 65%, var(--gold) 65%, var(--gold) 100%);
+    }
+
+    /* Encabezado con Logo y Nombre */
+    .header {
+      padding: 32px 24px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-wrap {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .logo-wrap img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .company-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .branch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 14px;
+      background: rgba(0, 59, 112, 0.07);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 999px;
+    }
+
+    .branch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Botones principales */
+    .actions {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 59, 112, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 59, 112, 0.04);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Panel desplegable de información textual */
+    .info-panel {
+      display: none;
+      padding: 0 24px 24px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .info-panel.open {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-list {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    a.info-item:hover {
+      background: #EFF4FA;
+    }
+
+    .info-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(0, 59, 112, 0.08);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .info-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .info-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    a.info-item .info-value {
+      color: var(--navy);
+    }
+
+    .info-action-hint {
+      font-size: 0.76rem;
+      color: #0284C7;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    /* Toast de confirmación */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer Five Friends */
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 1px;
+      transition: opacity 0.15s ease;
+    }
+
+    footer a:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <section class="card">
+      <div class="top-accent"></div>
+
+      <!-- Logo y Nombre -->
+      <header class="header">
+        <div class="logo-wrap">
+          <img src="./logo.png" alt="Logo Fletes México" />
+        </div>
+        <h1 class="company-name">Fletes México</h1>
+        <div class="branch-badge">
+          <span class="branch-dot"></span>
+          Sede Tultepec · Estado de México
+        </div>
+      </header>
+
+      <!-- 2 Botones Principales -->
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="saveContactBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+          </svg>
+          Guardar contacto
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="toggleInfoBtn" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span id="toggleInfoText">Ver información de contacto</span>
+        </button>
+      </div>
+
+      <!-- Información de Contacto Textual e Interactiva -->
+      <div class="info-panel" id="infoPanel">
+        <div class="info-list">
+
+          <!-- Teléfono Tultepec -->
+          <a href="tel:+525558987230" class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Teléfono Terminal Tultepec</div>
+              <div class="info-value">(55) 5898-7230</div>
+              <div class="info-action-hint">Toca para llamar o abrir en marcador</div>
+            </div>
+          </a>
+
+          <!-- Línea Nacional 800 -->
+          <a href="tel:+528009991974" class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+              </svg>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Atención Nacional Sin Costo</div>
+              <div class="info-value">800 999 1974</div>
+              <div class="info-action-hint">Toca para marcar</div>
+            </div>
+          </a>
+
+          <!-- Correo Ventas -->
+          <a href="mailto:ventas@fletes-mexico.com?subject=Cotizaci%C3%B3n%20de%20Servicio%20-%20Sede%20Tultepec" class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Correo Ventas</div>
+              <div class="info-value">ventas@fletes-mexico.com</div>
+              <div class="info-action-hint">Toca para enviar correo</div>
+            </div>
+          </a>
+
+          <!-- Correo Recepción / Operaciones -->
+          <a href="mailto:RecepcionCo@Fletes-Mexico.com?subject=Informaci%C3%B3n%20-%20Sede%20Tultepec" class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Correo Atención y Recepción</div>
+              <div class="info-value">RecepcionCo@Fletes-Mexico.com</div>
+              <div class="info-action-hint">Toca para enviar correo</div>
+            </div>
+          </a>
+
+          <!-- Ubicación Google Maps -->
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Joaqu%C3%ADn+Montenegro+178%2C+Santiago+Teyahualco%2C+54900+Tultepec%2C+M%C3%A9x." target="_blank" rel="noopener noreferrer" class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Ubicación Sede Tultepec</div>
+              <div class="info-value">Av. Joaquín Montenegro #178, Col. Santiago Teyahualco, C.P. 54900, Tultepec, Estado de México</div>
+              <div class="info-action-hint">Toca para abrir en Google Maps</div>
+            </div>
+          </a>
+
+          <!-- Sitio Web -->
+          <a href="https://www.fletes-mexico.com" target="_blank" rel="noopener noreferrer" class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Sitio Web Oficial</div>
+              <div class="info-value">www.fletes-mexico.com</div>
+              <div class="info-action-hint">Toca para visitar portal</div>
+            </div>
+          </a>
+
+          <!-- Horario -->
+          <div class="info-item">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="info-content">
+              <div class="info-label">Horario de Atención</div>
+              <div class="info-value">Lun a Vie: 09:00 – 19:00 hrs<br>Sábados: 09:00 – 14:30 hrs</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Powered by <a href="https://five-friends-web.vercel.app/" target="_blank" rel="noopener noreferrer">Five Friends</a>
+  </footer>
+
+  <div class="toast" id="toast">Abriendo ficha de contacto...</div>
+
+  <script>
+    const saveContactBtn = document.getElementById('saveContactBtn');
+    const toggleInfoBtn = document.getElementById('toggleInfoBtn');
+    const toggleInfoText = document.getElementById('toggleInfoText');
+    const infoPanel = document.getElementById('infoPanel');
+    const toast = document.getElementById('toast');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Genera y abre tarjeta vCard (.vcf) con todos los campos prellenados
+    saveContactBtn.addEventListener('click', () => {
+      const vcardLines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Tultepec;Fletes México;;;',
+        'FN:Fletes México (Sede Tultepec)',
+        'ORG:Fletes México;Terminal Tultepec',
+        'TITLE:Transporte de Carga y Logística - Sede Tultepec',
+        'TEL;TYPE=WORK,VOICE:+525558987230',
+        'TEL;TYPE=WORK,PREF:+528009991974',
+        'EMAIL;TYPE=PREF,INTERNET:ventas@fletes-mexico.com',
+        'EMAIL;TYPE=WORK,INTERNET:RecepcionCo@Fletes-Mexico.com',
+        'ADR;TYPE=WORK:;;Av. Joaquín Montenegro #178, Col. Santiago Teyahualco;Tultepec;Estado de México;54900;México',
+        'URL:https://www.fletes-mexico.com',
+        'NOTE:Terminal Tultepec - Horario: Lun a Vie 09:00 a 19:00 hrs | Sáb 09:00 a 14:30 hrs. Ubicación: https://maps.google.com/?q=Av.+Joaquin+Montenegro+178,+Santiago+Teyahualco,+54900+Tultepec,+Mex.',
+        'END:VCARD'
+      ];
+
+      const vcardContent = vcardLines.join('\r\n');
+      const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Fletes_Mexico_Tultepec.vcf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Ficha de contacto lista para guardar');
+    });
+
+    // Mostrar / Ocultar información textual
+    toggleInfoBtn.addEventListener('click', () => {
+      const isOpen = infoPanel.classList.toggle('open');
+      toggleInfoBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleInfoText.textContent = isOpen
+        ? 'Ocultar información de contacto'
+        : 'Ver información de contacto';
+    });
+  </script>
+</body>
+</html>
